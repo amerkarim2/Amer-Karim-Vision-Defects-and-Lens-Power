@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيوب الإبصار وقوة العدسة المصححة - Amer Karim</title>
+<style>
+:root{--bg:#0c1320;--card:#141f31;--line:#243349;--ink:#e9eff8;--dim:#94a5be;--acc:#5eead4;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+header{padding:28px 18px 8px;text-align:center}
+h1{margin:0 0 6px;font-size:1.45rem}
+.sub{color:var(--dim);font-size:.92rem;margin:0}
+main{max-width:920px;margin:0 auto;padding:14px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--acc)}
+label{display:block;font-size:.9rem;color:var(--dim);margin:10px 0 4px}
+input[type=number]{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0e1826;color:var(--ink);font-size:1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1 1 170px}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.modes label{display:flex;align-items:center;gap:6px;background:#0e1826;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink);font-size:.92rem;cursor:pointer}
+button{background:var(--acc);color:#052621;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.08)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:.85rem}
+td.v{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em;margin-top:8px}
+.ok{color:var(--good)}
+footer{text-align:center;color:var(--dim);font-size:.82rem;padding:8px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>عيوب الإبصار وقوة العدسة المصححة</h1>
+  <p class="sub">قصر النظر، طول النظر، العدسة المكبرة، وقانون العدسة الرقيقة</p>
+</header>
+<main>
+  <div class="card">
+    <h2>تصحيح الإبصار</h2>
+    <div class="modes">
+      <label><input type="radio" name="kind" value="myopia" checked> قصر النظر (ما يشوفش البعيد)</label>
+      <label><input type="radio" name="kind" value="hypermetropia"> طول النظر (ما يشوفش القريب)</label>
+    </div>
+    <div class="row">
+      <div id="farBox"><label for="far">أبعد نقطة يشوفها بوضوح (سم)</label><input type="number" id="far" value="200" step="10" min="1"></div>
+      <div id="nearBox" style="display:none"><label for="near">أقرب نقطة يشوفها بوضوح (سم)</label><input type="number" id="near" value="50" step="5" min="1"></div>
+      <div><label for="reading">بعد القراءة المطلوب (سم)</label><input type="number" id="reading" value="25" step="5" min="1"></div>
+    </div>
+    <button id="go">احسب</button>
+    <div class="err" id="err"></div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>قوة العدسة المصححة</td><td class="v"><span class="ltr" id="c-power">-</span></td></tr>
+      <tr><td>البعد البؤري</td><td class="v"><span class="ltr" id="c-focal">-</span></td></tr>
+      <tr><td>نوع العدسة</td><td class="v"><span id="c-type">-</span></td></tr>
+      <tr><td>أقرب مسافة للقراءة بالعدسة</td><td class="v"><span class="ltr" id="c-closest">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>قانون العدسة الرقيقة</h2>
+    <div class="row">
+      <div><label for="f">البعد البؤري (سم)</label><input type="number" id="f" value="10" step="1" min="1"></div>
+      <div><label for="u">بعد الجسم عن العدسة (سم)</label><input type="number" id="u" value="30" step="1" min="1"></div>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>بعد الصورة</td><td class="v"><span class="ltr" id="l-v">-</span></td></tr>
+      <tr><td>التكبير</td><td class="v"><span class="ltr" id="l-m">-</span></td></tr>
+      <tr><td>نوع الصورة</td><td class="v"><span id="l-kind">-</span></td></tr>
+      <tr><td>قوة العدسة</td><td class="v"><span class="ltr" id="l-power">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>العدسة المكبرة</h2>
+    <div class="row">
+      <div><label for="mf">البعد البؤري للمكبرة (سم)</label><input type="number" id="mf" value="5" step="1" min="1"></div>
+      <div><label for="mnear">أقرب نقطة للعين (سم)</label><input type="number" id="mnear" value="25" step="5" min="1"></div>
+    </div>
+    <div class="modes">
+      <label><input type="checkbox" id="relaxed"> العين مرتاحة (الصورة على ما لا نهاية)</label>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>التكبير</td><td class="v"><span class="ltr" id="m-mag">-</span></td></tr>
+    </table>
+  </div>
+</main>
+<footer>Amer Karim - أداة تعليمية للفيزياء، مش تشخيص طبي.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n, d) { return Number(n).toFixed(d === undefined ? 2 : d); }
+
+  function kind() {
+    var r = document.querySelector('input[name=kind]:checked');
+    return r ? r.value : 'myopia';
+  }
+
+  function syncBoxes() {
+    var myopia = kind() === 'myopia';
+    $('farBox').style.display = myopia ? '' : 'none';
+    $('nearBox').style.display = myopia ? 'none' : '';
+  }
+
+  function run() {
+    $('err').textContent = '';
+    var myopia = kind() === 'myopia';
+    var c;
+    try {
+      c = myopia
+        ? Vision.correction({ type: 'myopia', farPointM: Number($('far').value) / 100, nearPointM: 0.2 })
+        : Vision.correction({ type: 'hypermetropia', nearPointM: Number($('near').value) / 100, readingDistanceM: Number($('reading').value) / 100 });
+    } catch (e) {
+      $('c-power').textContent = '-';
+      $('c-focal').textContent = '-';
+      $('c-type').textContent = '-';
+      $('c-closest').textContent = '-';
+      $('err').textContent = e.message;
+      return;
+    }
+    $('c-power').textContent = fmt(c.powerD, 2) + ' ديوبتر';
+    $('c-focal').textContent = fmt(c.focalLengthM * 100, 1) + ' سم';
+    $('c-type').textContent = c.concave ? 'مقعرة (مفرقة)' : 'محدبة (لامة)';
+    $('c-closest').textContent = c.closestReadableM === undefined ? '-' : fmt(c.closestReadableM * 100, 1) + ' سم';
+
+    var l;
+    try {
+      l = Vision.lens({ focalLengthM: Number($('f').value) / 100, objectDistanceM: Number($('u').value) / 100 });
+      $('l-v').textContent = fmt(l.imageDistanceM * 100, 1) + ' سم';
+      $('l-m').textContent = fmt(l.magnification, 2);
+      $('l-kind').textContent = (l.real ? 'حقيقية' : 'تقديرية') + (l.inverted ? ' مقلوبة' : ' معتدلة');
+      $('l-power').textContent = fmt(l.powerD, 2) + ' ديوبتر';
+    } catch (e2) {
+      $('l-v').textContent = '-';
+      $('l-m').textContent = '-';
+      $('l-kind').textContent = '-';
+      $('l-power').textContent = '-';
+      $('err').textContent = e2.message;
+    }
+
+    try {
+      var m = Vision.magnifier({
+        focalLengthM: Number($('mf').value) / 100,
+        nearPointM: Number($('mnear').value) / 100,
+        relaxed: $('relaxed').checked
+      });
+      $('m-mag').textContent = fmt(m.magnification, 2) + ' مرة';
+    } catch (e3) {
+      $('m-mag').textContent = '-';
+      $('err').textContent = e3.message;
+    }
+  }
+
+  $('go').addEventListener('click', run);
+  var inputs = document.querySelectorAll('input[type=number]');
+  for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener('change', run);
+  var radios = document.querySelectorAll('input[name=kind]');
+  for (var j = 0; j < radios.length; j++) {
+    radios[j].addEventListener('change', function () { syncBoxes(); run(); });
+  }
+  $('relaxed').addEventListener('change', run);
+  syncBoxes();
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "amer-karim-vision-defects-and-lens-power",
+  "version": "1.0.0",
+  "description": "Short sight and long sight corrected by the right lens, the thin lens formula and the simple magnifier - an Arabic physics study tool",
+  "main": "lib.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "physics",
+    "optics",
+    "lenses",
+    "vision",
+    "arabic",
+    "thanawiya"
+  ],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
